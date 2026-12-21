@@ -20,6 +20,9 @@ const RARITY_GROUPS: { key: string, labelKey: string, matches: (card: CardCatalo
   { key: 'star', labelKey: 'cards.rarityGroups.star', matches: card => ['☆', '☆☆', '☆☆☆'].includes(card.rarity) && !card.shiny },
   { key: 'shiny', labelKey: 'cards.rarityGroups.shiny', matches: card => card.shiny === true },
   { key: 'crown', labelKey: 'cards.rarityGroups.crown', matches: card => card.rarity === 'Crown Rare' },
+  // The game hides this tier's name behind "???" (the secret Mew in First Partners), so the
+  // label does too rather than inventing one. Untradable, and its own collecting goal.
+  { key: 'secret', labelKey: 'cards.rarityGroups.secret', matches: card => card.rarity === '???' },
 ]
 
 /**

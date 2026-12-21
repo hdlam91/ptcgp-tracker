@@ -40,6 +40,9 @@ export function rarityFilterLabel(rarity: RarityFilter | ''): string {
     return i18n.global.t('cards.filters.anyRarity')
   if (rarity === 'Crown Rare' || rarity === 'Promo')
     return rarity
+  // "???" is the game's own name for it, but reading three question marks aloud says nothing.
+  if (rarity === '???')
+    return i18n.global.t('cards.filters.secretRarity')
   if (rarity.endsWith(' Shiny')) {
     const n = STAR_TIERS[rarity.slice(0, -' Shiny'.length)] ?? 1
     return i18n.global.t('cards.filters.shinyCount', { n }, n)
@@ -56,7 +59,7 @@ export function rarityFilterLabel(rarity: RarityFilter | ''): string {
 // a card's other prints).
 const DIAMOND_ORDER: Rarity[] = ['◊', '◊◊', '◊◊◊', '◊◊◊◊']
 const STAR_ORDER: Rarity[] = ['☆', '☆☆', '☆☆☆']
-const TAIL_ORDER: Rarity[] = ['Crown Rare', 'Promo']
+const TAIL_ORDER: Rarity[] = ['Crown Rare', '???', 'Promo']
 const RARITY_FILTER_ORDER: RarityFilter[] = [
   ...DIAMOND_ORDER,
   ...STAR_ORDER,

@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import type { RarityGroup } from '@/composables/useRarityGroups'
-import { Crown, Diamond, Sparkles, Star } from '@lucide/vue'
+import { CircleHelp, Crown, Diamond, Sparkles, Star } from '@lucide/vue'
 import { cn } from '@/lib/utils'
 
 defineProps<{
   groups: RarityGroup[]
 }>()
 
-const ICONS = { diamond: Diamond, star: Star, shiny: Sparkles, crown: Crown } as const
+const ICONS = { diamond: Diamond, star: Star, shiny: Sparkles, crown: Crown, secret: CircleHelp } as const
 </script>
 
 <template>

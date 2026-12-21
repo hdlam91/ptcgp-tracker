@@ -280,10 +280,12 @@
       "diamond": "Diamond",
       "star": "Star",
       "shiny": "Shiny",
-      "crown": "Crown"
+      "crown": "Crown",
+      "secret": "???"
     },
     "filters": {
       "anyRarity": "Any rarity",
+      "secretRarity": "Secret rare",
       "diamondCount": "{n} diamond | {n} diamonds",
       "starCount": "{n} star | {n} stars",
       "shinyCount": "{n} star Shiny | {n} stars Shiny"
@@ -330,7 +332,8 @@
       "ariaLabel": "{type} energy"
     },
     "rarityIcon": {
-      "promo": "Promo"
+      "promo": "Promo",
+      "secret": "???"
     },
     "rarityProgressPanel": {
       "complete": "Complete",

@@ -6,9 +6,9 @@ test('searching and filtering the all-cards page spans every set', async ({ page
 
   await page.goto('/cards')
   await expect(page.getByRole('heading', { name: 'All cards' })).toBeVisible()
-  await expect(page.getByText('4547 / 4547 cards')).toBeVisible()
+  await expect(page.getByText('4709 / 4709 cards')).toBeVisible()
 
-  // Nothing renders until a filter narrows things down — rendering all ~4,547
+  // Nothing renders until a filter narrows things down — rendering all ~4,709
   // cards by default is a real perf hit, not just a display choice.
   await expect(page.getByText(/cards across every set/)).toBeVisible()
   await expect(page.locator('.grid > div')).toHaveCount(0)
@@ -39,7 +39,7 @@ test('searching and filtering the all-cards page spans every set', async ({ page
   }
 
   await page.getByRole('button', { name: 'Clear' }).click()
-  await expect(page.getByText('4547 / 4547 cards')).toBeVisible()
+  await expect(page.getByText('4709 / 4709 cards')).toBeVisible()
   await expect(page.getByText(/cards across every set/)).toBeVisible()
 })
 

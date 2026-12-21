@@ -27,7 +27,9 @@ const TONE_CLASS = {
 const parsed = computed(() => {
   if (props.rarity === 'Crown Rare')
     return { icon: Crown, count: 1, tone: 'crown' as const }
-  if (props.rarity === 'Promo')
+  // Neither has a tier icon in the game: promo cards show their set's name, and "???" is
+  // deliberately unrevealed. Both fall through to the text badge below.
+  if (props.rarity === 'Promo' || props.rarity === '???')
     return null
   if (props.rarity.endsWith(' Shiny')) {
     const base = props.rarity.slice(0, -' Shiny'.length)
@@ -50,5 +52,5 @@ const parsed = computed(() => {
       fill="currentColor"
     />
   </span>
-  <span v-else class="text-xs font-medium">{{ t('cards.rarityIcon.promo') }}</span>
+  <span v-else class="text-xs font-medium">{{ rarity === '???' ? t('cards.rarityIcon.secret') : t('cards.rarityIcon.promo') }}</span>
 </template>
