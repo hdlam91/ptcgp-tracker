@@ -189,7 +189,8 @@
     },
     "collection": {
       "title": "Your sets",
-      "subtitle": "Pick a set to view and update the cards you own."
+      "subtitle": "Pick a set to view and update the cards you own.",
+      "morePacks": "{n} more pack | {n} more packs"
     },
     "setDetail": {
       "backToAllSets": "← All sets",
