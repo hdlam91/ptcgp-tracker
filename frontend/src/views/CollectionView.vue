@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ExpansionEntry } from '@/types/catalog'
 import type { SetSummaryResponse } from '@/types/api'
+import type { ExpansionEntry } from '@/types/catalog'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import PackThumbnail from '@/components/cards/PackThumbnail.vue'
