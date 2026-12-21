@@ -13,8 +13,12 @@ public class CollectionSummaryService(ICardCatalogProvider catalog)
     ///
     /// A stored entry is keyed by its equivalence group's canonical id, but owning it counts
     /// toward every set that has a reprint in that group (e.g. owning a card only ever pulled
-    /// from a Deluxe Pack still completes the earlier set it was reprinted from) — so each entry
-    /// is counted once per set among its equivalent ids, not just the canonical id's own set.
+    /// from a Deluxe Pack still completes the earlier set it was reprinted from) — so UniqueCards
+    /// counts every equivalent id that falls in a given set, not just whether the set appears at
+    /// all. That distinction matters when a group has two members in the SAME set (e.g. Promo-B's
+    /// Zygarde ex was reprinted under its own set as pb-053/pb-055): counting "+1 per set" would
+    /// cap that set's completion one short of its own total_cards, since the UI's denominator is
+    /// the raw per-print catalog count and both prints show as owned once either is.
     /// </summary>
     public IReadOnlyList<SetSummaryResponse> Summarize(IEnumerable<CollectionEntry> entries)
     {
@@ -22,15 +26,14 @@ public class CollectionSummaryService(ICardCatalogProvider catalog)
 
         foreach (var entry in entries)
         {
-            var setCodes = catalog.GetEquivalentIds(entry.CardId)
+            var setCodesPerEquivalentId = catalog.GetEquivalentIds(entry.CardId)
                 .Select(id => catalog.TryGetCard(id, out var card) ? card.SetCode : null)
-                .Where(setCode => setCode is not null)
-                .Distinct();
+                .Where(setCode => setCode is not null);
 
-            foreach (var setCode in setCodes)
+            foreach (var group in setCodesPerEquivalentId.GroupBy(setCode => setCode))
             {
-                var current = bySet.GetValueOrDefault(setCode!);
-                bySet[setCode!] = (current.UniqueCards + 1, current.CopiesTotal + entry.OwnedCount);
+                var current = bySet.GetValueOrDefault(group.Key!);
+                bySet[group.Key!] = (current.UniqueCards + group.Count(), current.CopiesTotal + entry.OwnedCount);
             }
         }
 

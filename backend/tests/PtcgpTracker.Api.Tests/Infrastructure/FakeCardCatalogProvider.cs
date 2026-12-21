@@ -36,6 +36,19 @@ internal class FakeCardCatalogProvider : ICardCatalogProvider, ICardCatalogAdmin
         "Parallel Foil", "Narumi Sato", null, [new AlternateVersion("a1", "Genetic Apex", 1, "◊")],
         false, false, false, null, true, true, 0);
 
+    // Two prints of the same real-world card released within the SAME set (e.g. Promo-B's
+    // Zygarde ex, reprinted as its own pb-053/pb-055) — same rarity/art_style/shiny/artist, so
+    // they merge into one equivalence group despite neither being in a different set.
+    public static readonly CollectionCardRecord CardA1_010 = new(
+        "a1-010", "Squirtle", "a1", "Genetic Apex", "Mewtwo", "2024-10-30", "Promo", null,
+        null, "Someone", null, [new AlternateVersion("a1", "Genetic Apex", 11, "Promo")],
+        false, false, false, null, true, true, 0);
+
+    public static readonly CollectionCardRecord CardA1_011 = new(
+        "a1-011", "Squirtle", "a1", "Genetic Apex", "Mewtwo", "2024-11-15", "Promo", null,
+        null, "Someone", null, [new AlternateVersion("a1", "Genetic Apex", 10, "Promo")],
+        false, false, false, null, true, true, 0);
+
     public static readonly CollectionCardRecord[] DefaultCards = [CardA1_001, CardA1_002, CardA2_001];
 
     private readonly Dictionary<string, CollectionCardRecord> _cards;

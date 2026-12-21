@@ -152,4 +152,23 @@ public class CollectionEndpointsTests(PostgresApiFixture fixture)
         var a4b = summary.Single(s => s.GetProperty("setCode").GetString() == "a4b");
         Assert.Equal(1, a4b.GetProperty("ownedUniqueCards").GetInt32());
     }
+
+    [Fact]
+    public async Task Summary_CountsBothPrintsOfACardReprintedWithinItsOwnSet()
+    {
+        // a1-010 and a1-011 are the same real-world card, both printed within set "a1" (e.g.
+        // Promo-B's Zygarde ex, reprinted as pb-053/pb-055). Owning either must count as 2
+        // toward a1's ownedUniqueCards, not 1 — the UI's denominator is the raw per-print catalog
+        // count (2 here), and both prints already show as owned via GetEquivalentIds, so capping
+        // this at "+1 per set" would make the set's completion forever one short of its own total.
+        using var factory = SameSetLinkedCardsTestFactory.Create(fixture);
+        var client = await factory.CreateAuthenticatedClientAsync();
+
+        await client.PutAsJsonAsync("/api/collection/a1-010", new { ownedCount = 1 });
+
+        var summary = await client.GetFromJsonAsync<List<JsonElement>>("/api/collection/summary") ?? [];
+
+        var a1 = summary.Single(s => s.GetProperty("setCode").GetString() == "a1");
+        Assert.Equal(2, a1.GetProperty("ownedUniqueCards").GetInt32());
+    }
 }
